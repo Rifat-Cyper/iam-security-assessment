@@ -1,0 +1,95 @@
+{
+  "rules": {
+    "F01": [
+      "Admin MFA",
+      "High",
+      "Identity team",
+      "IA-2"
+    ],
+    "F02": [
+      "Offboarding",
+      "High",
+      "HR + IT",
+      "AC-2"
+    ],
+    "F03": [
+      "Unapproved role",
+      "Medium",
+      "App owner",
+      "AC-6"
+    ],
+    "F04": [
+      "Guest review",
+      "Medium",
+      "Sponsor",
+      "AC-2"
+    ]
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "rule": "F01",
+      "issue": "Admin access without an MFA requirement",
+      "before": "no",
+      "after": "yes",
+      "state": "Cleared"
+    },
+    {
+      "id": "A02",
+      "rule": "F01",
+      "issue": "Admin access without an MFA requirement",
+      "before": "no",
+      "after": "yes",
+      "state": "Cleared"
+    },
+    {
+      "id": "A06",
+      "rule": "F03",
+      "issue": "Editor assigned, Reader approved",
+      "before": "Editor",
+      "after": "Reader",
+      "state": "Cleared"
+    },
+    {
+      "id": "A11",
+      "rule": "F03",
+      "issue": "Editor assigned, Reader approved",
+      "before": "Editor",
+      "after": "Reader",
+      "state": "Cleared"
+    },
+    {
+      "id": "A16",
+      "rule": "F03",
+      "issue": "Editor assigned, Reader approved",
+      "before": "Editor",
+      "after": "Reader",
+      "state": "Cleared"
+    },
+    {
+      "id": "A19",
+      "rule": "F02",
+      "issue": "Account still enabled after departure",
+      "before": "yes",
+      "after": "no",
+      "state": "Cleared"
+    },
+    {
+      "id": "G01",
+      "rule": "F04",
+      "issue": "Missing sponsor",
+      "before": "missing / 2027-02-01",
+      "after": "A12 / 2027-02-01",
+      "state": "Cleared"
+    },
+    {
+      "id": "G02",
+      "rule": "F04",
+      "issue": "Review overdue",
+      "before": "A12 / 2026-11-01",
+      "after": "A12 / 2026-11-01",
+      "state": "Open"
+    }
+  ],
+  "total": 25
+}

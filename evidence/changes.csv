@@ -1,0 +1,9 @@
+id,rule,issue,before,after,state
+A01,F01,Admin access without an MFA requirement,no,yes,Cleared
+A02,F01,Admin access without an MFA requirement,no,yes,Cleared
+A06,F03,"Editor assigned, Reader approved",Editor,Reader,Cleared
+A11,F03,"Editor assigned, Reader approved",Editor,Reader,Cleared
+A16,F03,"Editor assigned, Reader approved",Editor,Reader,Cleared
+A19,F02,Account still enabled after departure,yes,no,Cleared
+G01,F04,Missing sponsor,missing / 2027-02-01,A12 / 2027-02-01,Cleared
+G02,F04,Review overdue,A12 / 2026-11-01,A12 / 2026-11-01,Open

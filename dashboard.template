@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Identity access review | Rifat Abuelenin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#112b40;font:16px/1.5 Arial,sans-serif}main{max-width:1130px;margin:auto;padding:30px 5%}header{background:#0a2138;color:white;border-top:6px solid #50dbc3}small{font-weight:bold;letter-spacing:1.6px;color:#65e1d0}h1{font-size:clamp(29px,4vw,45px);letter-spacing:-1px;margin:24px 0 4px}p{margin:6px 0 18px}section{display:flex;gap:12px;flex-wrap:wrap}article{flex:1;min-width:116px;background:#16354d;padding:16px;border-radius:9px}strong{display:block;font-size:31px;color:#70edda}article:last-child strong{color:#ffae77}aside{border-left:4px solid #e5803c;background:#fff6eb;padding:14px 18px;margin-bottom:24px}select,button{padding:10px 14px;background:white;color:inherit;font:inherit;border:1px solid #b4c6cd;border-radius:7px}button{cursor:pointer}label{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}div{overflow:auto;border-radius:10px}table{font-size:14px;background:white;width:100%;text-align:left;border-collapse:collapse}td,th{padding:14px 12px;border-bottom:1px solid #dfe8eb}th{background:#dde8ed;white-space:nowrap}td:last-child{font-weight:bold;color:#00675d}tr.open td:last-child{color:#a24409}footer{font-size:14px;margin-top:20px;color:#486076}h2{margin:0 0 14px}#count{font-size:14px;margin:14px 0}
+</style>
+<header><main><small>RIFAT ABUELENIN &nbsp; / &nbsp; IAM LAB &nbsp; 02</small>
+<h1>Identity &amp; access review</h1><p>Two synthetic snapshots · Local policy checks · 31 December 2026</p><section id="metrics"></section></main></header>
+<main><aside id="note"></aside><h2>Findings register</h2>
+<section><label>Control <select id="rule"><option value="">All controls</option></select></label><label>Status <select id="state"><option value="">All results</option><option>Open</option><option>Cleared</option><option>New</option></select></label><button id="reset">Reset filters</button></section>
+<p id="count" aria-live="polite"></p><div><table><thead><tr><th>Account</th><th>Control</th><th>Priority</th><th>Initial evidence</th><th>After</th><th>Owner</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<footer>Cleared means the second snapshot passed the rule. No live tenant was accessed. MFA coverage is a fixture field, not a sign-in test. Guest evidence shows sponsor and review due date.</footer></main>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id), rows=data.rows, active=rows.filter(r=>r.state!=='Cleared'), cleared=rows.filter(r=>r.state==='Cleared');
+for(const [n,label] of [[data.total,'Identities'],[rows.filter(r=>r.state!=='New').length,'Initial flags'],[cleared.length,'Cleared'],[active.length,'Remaining']]){
+let a=document.createElement('article'),b=document.createElement('strong'); b.textContent=n;a.append(b,label);$('metrics').append(a)}
+$('note').textContent=active.length?'Pending review — '+active.map(r=>r.id+' · '+r.issue).join(', '):'All checks passed';
+for(const [id,v] of Object.entries(data.rules))$('rule').add(new Option(v[0],id))
+function render(){
+let t=document.querySelector('tbody');t.replaceChildren();
+for(const r of rows){
+if(($('state').value && $('state').value!==r.state)||($('rule').value&&$('rule').value!==r.rule))continue;
+let tr=t.insertRow(),[name,priority,owner]=data.rules[r.rule];if(r.state!=='Cleared')tr.className='open';
+for(const val of [r.id,name,priority,r.issue+' · '+r.before,r.after,owner,r.state])tr.insertCell().textContent=val
+}
+$('count').textContent=t.rows.length+' of '+rows.length+' findings'}
+$('rule').onchange=$('state').onchange=render;$('reset').onclick=()=>{$('rule').value=$('state').value='';render()};render()
+</script></html>

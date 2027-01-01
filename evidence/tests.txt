@@ -1,0 +1,14 @@
+test_disabled_departure (test_review.Tests.test_disabled_departure) ... ok
+test_due_today (test_review.Tests.test_due_today) ... ok
+test_full_register (test_review.Tests.test_full_register) ... ok
+test_invalid_date (test_review.Tests.test_invalid_date) ... ok
+test_missing_sponsor (test_review.Tests.test_missing_sponsor) ... ok
+test_registration_is_not_enforcement (test_review.Tests.test_registration_is_not_enforcement) ... ok
+test_two_rules_one_identity (test_review.Tests.test_two_rules_one_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+before 25 identities {'F01': 2, 'F03': 3, 'F02': 1, 'F04': 2}
+after 25 identities {'F04': 1}
